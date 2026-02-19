@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cineplex</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>🎥Cineplex</h1>
+    <div>
+      <select id="genreFilter">
+        <option value="">All Genres</option>
+        <option value="Action">Action</option>
+        <option value="Comedy">Comedy</option>
+        <option value="Drama">Drama</option>
+        <option value="Horror">Horror</option>
+      </select>
+      <button id="themeToggle">🌙</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h2>Discover Movies</h2>
+    <p>Explore trending and search your favourites</p>
+  </section>
+
+  <div class="search-box">
+    <input type="text" id="movieInput" placeholder="Search movies..." />
+    <button id="searchBtn">Search</button>
+  </div>
+
+  <!-- Trending Wrapper (so we can hide it easily) -->
+  <div id="trendingSection">
+    <h2 class="section-title">🔥 Trending</h2>
+    <div id="trendingRow" class="horizontal-scroll"></div>
+  </div>
+
+  <h2 class="section-title">Search Results</h2>
+  <div id="movieGrid" class="movie-grid"></div>
+
+  <div class="pagination">
+    <button id="prevPage">Prev</button>
+    <span id="pageNumber">1</span>
+    <button id="nextPage">Next</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

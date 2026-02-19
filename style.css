@@ -1,0 +1,370 @@
+/* =========================
+   CineVerse - Netflix Inspired UI
+   ========================= */
+
+:root {
+  --bg: #141414;
+  --bg2: #0f0f0f;
+  --text: #ffffff;
+  --muted: #b3b3b3;
+
+  --card: rgba(255, 255, 255, 0.06);
+  --border: rgba(255, 255, 255, 0.10);
+
+  --primary: #e50914; /* Netflix red */
+  --shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+}
+
+body.light {
+  /* Netflix doesn't really use light mode,
+     but we still keep it clean */
+  --bg: #f5f5f5;
+  --bg2: #ffffff;
+  --text: #0f0f0f;
+  --muted: #444;
+
+  --card: rgba(0, 0, 0, 0.05);
+  --border: rgba(0, 0, 0, 0.12);
+
+  --primary: #e50914;
+  --shadow: 0 18px 45px rgba(0, 0, 0, 0.18);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* =========================
+   Header (Netflix Top Bar)
+   ========================= */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 14px 28px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.35));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+body.light header {
+  background: rgba(255, 255, 255, 0.8);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+header h1 {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  color: var(--primary);
+}
+
+/* header right controls */
+header div {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* =========================
+   Select + Buttons
+   ========================= */
+select,
+button {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(0, 0, 0, 0.45);
+  color: var(--text);
+
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.18s ease;
+  outline: none;
+}
+
+body.light select,
+body.light button {
+  background: rgba(255, 255, 255, 0.9);
+  color: #111;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+select:hover,
+button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+/* Theme toggle */
+#themeToggle {
+  border: none;
+  font-size: 16px;
+  background: rgba(229, 9, 20, 0.85);
+  padding: 10px 12px;
+}
+
+#themeToggle:hover {
+  background: rgba(229, 9, 20, 1);
+}
+
+/* =========================
+   Hero (Netflix Banner)
+   ========================= */
+.hero {
+  width: 100%;
+  min-height: 320px;
+  padding: 70px 28px 35px;
+  text-align: left;
+
+  background:
+    linear-gradient(to right, rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.92)),
+    url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1400&q=80");
+  background-size: cover;
+  background-position: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+body.light .hero {
+  background:
+    linear-gradient(to right, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.65)),
+    url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1400&q=80");
+  background-size: cover;
+  background-position: center;
+}
+
+.hero h2 {
+  font-size: clamp(30px, 4vw, 46px);
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  max-width: 520px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* =========================
+   Search Box
+   ========================= */
+.search-box {
+  width: min(1150px, 92%);
+  margin: -25px auto 18px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.search-box input {
+  flex: 1;
+  padding: 14px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  outline: none;
+
+  background: rgba(0, 0, 0, 0.55);
+  color: var(--text);
+  font-size: 15px;
+}
+
+body.light .search-box input {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  color: #111;
+}
+
+.search-box input::placeholder {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+body.light .search-box input::placeholder {
+  color: rgba(0, 0, 0, 0.5);
+}
+
+/* Search button */
+#searchBtn {
+  border: none;
+  padding: 14px 18px;
+  font-weight: 800;
+  background: var(--primary);
+  color: white;
+  border-radius: 12px;
+}
+
+#searchBtn:hover {
+  filter: brightness(1.06);
+}
+
+/* =========================
+   Section Titles
+   ========================= */
+.section-title {
+  width: min(1150px, 92%);
+  margin: 18px auto 10px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+/* =========================
+   Trending Row (Netflix Row)
+   ========================= */
+.horizontal-scroll {
+  width: min(1150px, 92%);
+  margin: 0 auto 10px;
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding: 10px 0 18px;
+  scroll-behavior: smooth;
+}
+
+.horizontal-scroll::-webkit-scrollbar {
+  height: 10px;
+}
+
+.horizontal-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+}
+
+body.light .horizontal-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+}
+
+/* =========================
+   Movie Grid (Netflix posters)
+   ========================= */
+.movie-grid {
+  width: min(1150px, 92%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+  padding-bottom: 30px;
+}
+
+/* =========================
+   Movie Card
+   ========================= */
+.movie-card {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+  transition: 0.25s ease;
+}
+
+.movie-card img {
+  width: 100%;
+  height: 270px;
+  object-fit: cover;
+  display: block;
+  transition: 0.25s ease;
+}
+
+/* Netflix hover */
+.movie-card:hover {
+  transform: scale(1.05);
+  z-index: 10;
+}
+
+.movie-card:hover img {
+  filter: brightness(1.05);
+}
+
+/* Info overlay (Netflix style) */
+.movie-info {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  padding: 14px 12px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0.05));
+}
+
+.movie-info h3 {
+  font-size: 14px;
+  margin-bottom: 6px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.movie-info p {
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* Trending cards smaller like Netflix rows */
+.horizontal-scroll .movie-card {
+  min-width: 180px;
+  max-width: 180px;
+}
+
+/* =========================
+   Pagination
+   ========================= */
+.pagination {
+  width: min(1150px, 92%);
+  margin: 10px auto 45px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+}
+
+.pagination button {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.pagination span {
+  font-weight: 900;
+}
+
+/* =========================
+   Mobile
+   ========================= */
+@media (max-width: 560px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  header div {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .hero {
+    padding: 55px 18px 30px;
+    min-height: 280px;
+  }
+
+  .search-box {
+    flex-direction: column;
+    margin-top: -18px;
+  }
+
+  .search-box input,
+  .search-box button {
+    width: 100%;
+  }
+}
